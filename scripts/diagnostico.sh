@@ -34,6 +34,10 @@ fi
   tmutil listlocalsnapshots / 2>&1 || true
   echo "== Carpetas más grandes del volumen de datos (top 30)"
   du -xh -d 3 /System/Volumes/Data 2>/dev/null | sort -rh | head -30
+  # ~/Library suele ser lo más grande y la lista anterior no lo abre.
+  LIB="/Users/${SUDO_USER:-$(stat -f %Su /dev/console)}/Library"
+  echo "== Dentro de $LIB (top 25)"
+  du -xh -d 3 "$LIB" 2>/dev/null | sort -rh | head -25
 } > "$OUT" 2>&1
 
 chmod 644 "$OUT"

@@ -53,6 +53,17 @@ Luego lee `/tmp/diagnostico-espacio-mac.txt`.
   informe, con una explicación breve de qué es cada una. No borrar nada.
 - Instantáneas locales de APFS: si aparecen muchas, mencionarlas. macOS las suelta solo
   cuando le falta espacio.
+- La sección "Dentro de ~/Library" muestra qué ocupa la Biblioteca del usuario. Explicar qué
+  es cada carpeta grande y quién la puede limpiar con seguridad (la propia app, sus ajustes
+  o el usuario), sin borrar nada. Guía rápida:
+  - `Caches/…`: cachés; se regeneran, pero mejor vaciarlas desde la app que las crea.
+  - `Containers/…` y `Group Containers/…`: datos de apps (Mail, WhatsApp, Office, OneDrive).
+    Pueden ser documentos o mensajes: nunca sugerir borrarlos a mano.
+  - `Application Support/MobileSync/Backup`: respaldos de iPhone/iPad; se gestionan desde
+    Finder › el dispositivo › Administrar respaldos.
+  - `Mobile Documents`: iCloud Drive. Se libera con "Optimizar almacenamiento", no borrando.
+  - `Application Support/Adobe`, `Caches/Adobe`: cachés de Adobe (Lightroom, Premiere,
+    Camera Raw); se vacían desde las preferencias de cada app.
 
 Muestra a la persona cuánto se recuperaría y qué se pierde (solo versiones anteriores).
 
