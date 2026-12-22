@@ -49,7 +49,7 @@ Luego lee `/tmp/diagnostico-espacio-mac.txt`.
 ### 2. Decidir si vale la pena
 
 - `VERSIONES_GB` ≥ 10 → es la causa (o parte grande de ella). Ofrecer la limpieza.
-- `VERSIONES_GB` < 10 → no es esto. Decirlo claro y mostrar las carpetas más grandes del
+- `NO_EXISTE_HISTORIAL` o `VERSIONES_GB` < 10 → no es esto. Decirlo claro y mostrar las carpetas más grandes del
   informe, con una explicación breve de qué es cada una. No borrar nada.
 - Instantáneas locales de APFS: si aparecen muchas, mencionarlas. macOS las suelta solo
   cuando le falta espacio.

@@ -4,7 +4,6 @@
 #   sudo bash ~/.claude/skills/liberar-espacio-mac/scripts/diagnostico.sh
 # Deja el informe en /tmp/diagnostico-espacio-mac.txt
 
-DIR=/System/Volumes/Data/.DocumentRevisions-V100
 OUT=/tmp/diagnostico-espacio-mac.txt
 
 if [ "$(id -u)" -ne 0 ]; then
@@ -12,8 +11,14 @@ if [ "$(id -u)" -ne 0 ]; then
   exit 1
 fi
 
-# Sin Acceso total al disco, macOS oculta esta carpeta incluso a root y du la salta en silencio.
-if ! ls "$DIR" >/dev/null 2>&1; then
+# Ubicación según versión de macOS (Catalina o posterior / anteriores).
+DIR=""
+for d in /System/Volumes/Data/.DocumentRevisions-V100 /.DocumentRevisions-V100; do
+  [ -d "$d" ] && { DIR="$d"; break; }
+done
+
+# Sin Acceso total al disco, macOS oculta su contenido incluso a root y du la salta en silencio.
+if [ -n "$DIR" ] && ! ls "$DIR" >/dev/null 2>&1; then
   echo "SIN_ACCESO_TOTAL_AL_DISCO" | tee "$OUT"
   echo "La Terminal no tiene Acceso total al disco."
   echo "Ajustes del Sistema > Privacidad y seguridad > Acceso total al disco > activar Terminal."
@@ -27,7 +32,13 @@ fi
   echo "== Equipo"; sw_vers -productVersion; uname -m
   echo "== Disco (/)"; df -h /System/Volumes/Data
   echo "== Historial de versiones (.DocumentRevisions-V100)"
-  du -sk "$DIR" 2>/dev/null | awk '{printf "VERSIONES_GB=%.1f\n", $1/1048576}'
+  if [ -n "$DIR" ]; then
+    echo "UBICACION=$DIR"
+    du -sk "$DIR" 2>/dev/null | awk '{printf "VERSIONES_GB=%.1f\n", $1/1048576}'
+  else
+    echo "NO_EXISTE_HISTORIAL (este Mac no tiene la carpeta: no es la causa)"
+    echo "VERSIONES_GB=0"
+  fi
   echo "== Último respaldo de Time Machine"
   tmutil latestbackup 2>&1 || true
   echo "== Instantáneas locales APFS"

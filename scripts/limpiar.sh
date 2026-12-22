@@ -7,13 +7,17 @@
 # Uso: sudo bash ~/.claude/skills/liberar-espacio-mac/scripts/limpiar.sh
 
 set -u
-DIR=/System/Volumes/Data/.DocumentRevisions-V100
+DIR=""
+for d in /System/Volumes/Data/.DocumentRevisions-V100 /.DocumentRevisions-V100; do
+  [ -d "$d" ] && { DIR="$d"; break; }
+done
 
 alto() { echo; echo "ALTO: $1"; echo "No se borró nada."; exit 1; }
 
 [ "$(id -u)" -eq 0 ] || alto "falta sudo. Ejecuta: sudo bash $0"
 [ "$(sysctl -n kern.safeboot 2>/dev/null)" = "1" ] || alto "el Mac no está en Modo Seguro. En modo normal el sistema está escribiendo en esa carpeta."
-ls "$DIR" >/dev/null 2>&1 || alto "la Terminal no tiene Acceso total al disco (o la carpeta no existe)."
+[ -n "$DIR" ] || alto "este Mac no tiene historial de versiones (.DocumentRevisions-V100)."
+ls "$DIR" >/dev/null 2>&1 || alto "la Terminal no tiene Acceso total al disco."
 
 KB=$(du -sk "$DIR" | awk '{print $1}')
 GB=$(awk -v k="$KB" 'BEGIN{printf "%.1f", k/1048576}')
@@ -45,10 +49,10 @@ echo
 read -r -p "Para borrar el historial de versiones escribe BORRAR: " OK
 [ "$OK" = "BORRAR" ] || alto "no se confirmó."
 
-ANTES=$(df -h /System/Volumes/Data | awk 'NR==2{print $4}')
+ANTES=$(df -h "$DIR" | awk 'NR==2{print $4}')
 # mindepth 1: vacía el contenido (incluidas carpetas ocultas) y deja la carpeta; macOS la rehace al reiniciar.
 find "$DIR" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-DESPUES=$(df -h /System/Volumes/Data | awk 'NR==2{print $4}')
+DESPUES=$(df -h "$DIR" | awk 'NR==2{print $4}')
 
 echo
 echo "Hecho. Espacio libre antes: $ANTES  ·  ahora: $DESPUES"
