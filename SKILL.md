@@ -61,6 +61,9 @@ Luego lee `/tmp/diagnostico-espacio-mac.txt`.
     Pueden ser documentos o mensajes: nunca sugerir borrarlos a mano.
   - `Application Support/MobileSync/Backup`: respaldos de iPhone/iPad; se gestionan desde
     Finder › el dispositivo › Administrar respaldos.
+  - `CloudStorage/…`: archivos de OneDrive, Google Drive o Dropbox guardados en el Mac.
+    Se libera con clic derecho › "Liberar espacio" (quedan solo en línea), nunca borrando:
+    borrar ahí borra el archivo en la nube.
   - `Mobile Documents`: iCloud Drive. Se libera con "Optimizar almacenamiento", no borrando.
   - `Application Support/Adobe`, `Caches/Adobe`: cachés de Adobe (Lightroom, Premiere,
     Camera Raw); se vacían desde las preferencias de cada app.
